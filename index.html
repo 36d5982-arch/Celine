@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celine | Premium Portfolio</title>
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & VARIABLES (디즈니 파스텔 & 핀터레스트 감성)
+           ========================================================================== */
+        :root {
+            /* 메인 컬러 팔레트 */
+            --bg-main: #f7f9fc;           /* 소프트 블루 그레이 (기본 배경) */
+            --bg-page-accent: #f4eae1;     /* 포근한 크림 베이지 */
+            --bg-card: #ffffff;           /* 순백색 카드 배경 */
+            
+            --primary: #6b8cbd;           /* 클래식 신데렐라 블루 */
+            --secondary: #a78bfa;         /* 파스텔 라벤더 */
+            --accent: #f4a261;            /* 피치 골드 */
+            
+            --text-main: #2d3748;         /* 차콜 그레이 */
+            --text-muted: #718096;        /* 톤다운 그레이 */
+            
+            /* 부드러운 그림자 및 효과 */
+            --shadow-sm: 0 4px 12px rgba(107, 140, 189, 0.06);
+            --shadow-md: 0 12px 30px rgba(107, 140, 189, 0.08);
+            --shadow-hover: 0 20px 40px rgba(107, 140, 189, 0.12);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            
+            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            line-height: 1.7;
+            /* 은은하게 물든 수채화풍 백그라운드 그라데이션 */
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(244, 234, 225, 0.7) 0%, transparent 55%),
+                radial-gradient(circle at 15% 75%, rgba(107, 140, 189, 0.12) 0%, transparent 60%);
+            background-attachment: fixed;
+        }
+
+        /* 핀터레스트 스타일 미니멀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(107, 140, 189, 0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* TYPOGRAPHY SYSTEM */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25rem;
+            color: var(--primary);
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+        }
+
+        /* SCROLL REVEAL (스크롤 애니메이션) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGATION (상단 고정 네비게이션)
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(107, 140, 189, 0.06);
+            background: rgba(247, 249, 252, 0.8);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.05rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-main);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION (첫 화면 강렬한 비주얼 & 타이핑 효과)
+           ========================================================================== */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-background-deco {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 70%);
+            top: 25%;
+            left: 15%;
+            animation: float-slow 8s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        .hero-background-deco-2 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(244, 162, 97, 0.12) 0%, transparent 70%);
+            bottom: 20%;
+            right: 10%;
+            animation: float-slow 12s ease-in-out infinite alternate-reverse;
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 10;
+            max-width: 850px;
+            padding: 0 2rem;
+        }
+
+        .hero-eyebrow {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.3rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: -0.04em;
+            color: var(--text-main);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-title span.point {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-container {
+            font-size: 1.35rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            min-height: 40px;
+        }
+
+        .typing-text {
+            color: var(--text-main);
+            font-weight: 700;
+            border-right: 3px solid var(--primary);
+            padding-right: 6px;
+            animation: blink 0.8s step-end infinite;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .scroll-hint-mouse {
+            width: 24px;
+            height: 38px;
+            border: 2px solid var(--text-muted);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-hint-wheel {
+            width: 4px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 2px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scroll-wheel 1.6s ease-in-out infinite;
+        }
+
+        /* ==========================================================================
+           4. ABOUT ME SECTION (핀터레스트 스타일 모듈러 그리드)
+           ========================================================================== */
+        .pinterest-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        .pin-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pin-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* 비대칭 그리드 구조 배치 */
+        .col-4 { grid-column: span 4; }
+        .col-5 { grid-column: span 5; }
+        .col-6 { grid-column: span 6; }
+        .col-7 { grid-column: span 7; }
+        .col-8 { grid-column: span 8; }
+        .col-12 { grid-column: span 12; }
+
+        .pin-tag {
+            font-size: 0.75rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+
+        .pin-body h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.45;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .pin-body p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* 아바타 특화 카드 스타일 */
+        .pin-profile-showcase {
+            background: linear-gradient(135deg, #eef2f7, #e4ebf5);
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .avatar-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ==========================================================================
+           5. MY SKILLS SECTION (핵심 역량 대시보드 프로그레스 바)
+           ========================================================================== */
+        .skills-app-wrapper {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 3.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .skill-item {
+            background: var(--bg-main);
+            padding: 1.75rem;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            background: #ffffff;
+            box-shadow: var(--shadow-sm);
+            transform: scale(1.02);
+        }
+
+        .skill-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-percentage {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .skill-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(107, 140, 189, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            width: 0%; /* 스크롤 활성화 시 스크립트로 동작 */
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ==========================================================================
+           6. MY FAVORITES SECTION (핀터레스트 호버 이펙트 타일)
+           ========================================================================== */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .fav-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+        }
+
+        .fav-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .fav-icon-box {
+            width: 80px;
+            height: 80px;
+            background: rgba(107, 140, 189, 0.06);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: var(--transition);
+        }
+
+        .fav-card:hover .fav-icon-box {
+            background: linear-gradient(135deg, rgba(107,140,189,0.1), rgba(167,139,250,0.1));
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .fav-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .fav-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           7. MY DREAM SECTION (미래지향 마일스톤 서사 레이아웃)
+           ========================================================================== */
+        .dream-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .dream-info h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .dream-info p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .dream-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            padding: 1.75rem 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: var(--transition);
+        }
+
+        .timeline-card:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary);
+        }
+
+        .timeline-num {
+            width: 40px;
+            height: 40px;
+            background: rgba(107, 140, 189, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .timeline-text h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-text p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           8. QUOTE BANNER (감성적인 한 줄 인용문)
+           ========================================================================== */
+        .quote-section {
+            padding: 6rem 0;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.4);
+            border-top: 1px solid rgba(107, 140, 189, 0.08);
+            border-bottom: 1px solid rgba(107, 140, 189, 0.08);
+        }
+
+        .quote-card {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-mark {
+            font-size: 4rem;
+            font-family: serif;
+            line-height: 1;
+            color: rgba(107, 140, 189, 0.2);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.6;
+            color: var(--text-main);
+            word-break: keep-all;
+        }
+
+        /* ==========================================================================
+           9. FOOTER
+           ========================================================================== */
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(107, 140, 189, 0.05);
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05rem;
+        }
+
+        .footer-text span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           10. ANIMATION KEYFRAMES
+           ========================================================================== */
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary); }
+        }
+
+        @keyframes float-slow {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        @keyframes scroll-wheel {
+            0% { opacity: 1; top: 6px; }
+            50% { opacity: 0.4; top: 18px; }
+            100% { opacity: 0; top: 18px; }
+        }
+
+        /* ==========================================================================
+           11. RESPONSIVE MEDIA QUERIES
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3.5rem; }
+            .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 6; }
+            .favorites-grid { grid-template-columns: repeat(2, 1fr); }
+            .dream-container { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 5.5rem 0; }
+            .section-title { font-size: 2rem; }
+            .hero-title { font-size: 2.5rem; }
+            .nav-menu { display: none; }
+            .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 12; }
+            .favorites-grid { grid-template-columns: 1fr; }
+            .skills-app-wrapper { padding: 2rem; }
+            .skills-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+            .quote-text { font-size: 1.35rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#hero" class="logo">✨ CELINE</a>
+            <ul class="nav-menu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#favorites" class="nav-link">Favorites</a></li>
+                <li><a href="#dream" class="nav-link">Dream</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-background-deco"></div>
+        <div class="hero-background-deco-2"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">Warm & Deep Identity</p>
+            <h1 class="hero-title"><span class="point">신세린</span> Portfolio</h1>
+            <div class="typing-container">
+                <span class="typing-text"></span>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>SCROLL</span>
+            <div class="scroll-hint-mouse">
+                <div class="scroll-hint-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container reveal">
+        <div class="section-header">
+            <span class="section-tag">Identity</span>
+            <h2 class="section-title">About Me</h2>
+        </div>
+        
+        <div class="pinterest-grid">
+            <div class="pin-card col-4 pin-profile-showcase">
+                <div class="avatar-circle">🤍</div>
+                <div class="pin-body">
+                    <h3 style="margin-bottom: 0;">신세린</h3>
+                    <p style="color: var(--primary); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05rem; margin-top: 0.2rem;">CELINE RECORD</p>
+                </div>
+            </div>
+
+            <div class="pin-card col-8">
+                <div>
+                    <span class="pin-tag">Statement</span>
+                    <div class="pin-body">
+                        <h3>“나를 단 한 문장으로 표현하는 것은 불가능하다.”</h3>
+                    </div>
+                </div>
+                <p style="font-size: 0.95rem; margin-top: 1.5rem;">정형화된 하나의 틀에 갇히지 않으며, 시시각각 새로운 경험과 영감으로 채워지는 다채롭고 무한한 아이덴티티를 지향합니다.</p>
+            </div>
+
+            <div class="pin-card col-5">
+                <div>
+                    <span class="pin-tag">Focus Area</span>
+                    <div class="pin-body">
+                        <h3>관심 분야: 세상</h3>
+                        <p>특정 영역에만 머무르지 않고, 나를 둘러싼 세상의 모든 다양한 서사와 트렌드, 새로운 지식들을 폭넓게 관찰하고 흡수하는 것에 깊은 흥미를 느낍니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card col-7">
+                <div>
+                    <span class="pin-tag">Vibe & Persona</span>
+                    <div class="pin-body">
+                        <h3>밝고 긍정적인 에너지 속의 진중함</h3>
+                        <p>타인에게 언제나 따뜻함과 밝고 활기찬 에너지를 전달하는 유연성을 기본적으로 지니고 있으며, 중요한 순간에는 깊이 있게 사색하고 핵심에 강하게 몰입할 줄 아는 단단한 내면의 밸런스를 갖추고 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card col-12">
+                <div>
+                    <span class="pin-tag">Leisure / Archiving</span>
+                    <div class="pin-body">
+                        <h3>감각적이고 몰입감 있는 주말의 발견</h3>
+                        <p>플레이리스트 속 숨겨진 좋은 노래들을 디깅하여 나만의 감성 아카이브를 채우고, 초록빛 그라운드 위에서 펼쳐지는 치열하고 박진감 넘치는 축구 경기들을 관람하며 일상 속의 짜릿한 리프레시와 영감을 얻습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="container reveal">
+        <div class="section-header">
+            <span class="section-tag">Value</span>
+            <h2 class="section-title">Core Capability</h2>
+        </div>
+        
+        <div class="skills-app-wrapper">
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span class="skill-name">✨ 후회 없이 온전히 즐기기</span>
+                        <span class="skill-percentage">100%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-progress" data-value="100%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span class="skill-name">🎵 감성 플레이리스트 디깅 능동성</span>
+                        <span class="skill-percentage">95%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-progress" data-value="95%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span class="skill-name">🔋 긍정적 멘탈 및 마인드셋 컨트롤</span>
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-progress" data-value="90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-meta">
+                        <span class="skill-name">💡 유연하고 넓은 세상 관찰력</span>
+                        <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-progress" data-value="85%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="favorites" class="container reveal">
+        <div class="section-header">
+            <span class="section-tag">Preference</span>
+            <h2 class="section-title">My Favorites</h2>
+        </div>
+        
+        <div class="favorites-grid">
+            <div class="fav-card">
+                <div class="fav-icon-box">☁️</div>
+                <h3>잠자기</h3>
+                <p>현실의 소음을 지우고 온전히 내면의 에너지와 최상의 기분 좋은 컨디션을 조용히 충전하는 휴식 공간.</p>
+            </div>
+
+            <div class="fav-card">
+                <div class="fav-icon-box">🎬</div>
+                <h3>영화보기</h3>
+                <p>밀도 높게 구성된 서사와 독창적인 스토리를 관찰하며 완전히 새로운 세계에 몰입하는 시간.</p>
+            </div>
+
+            <div class="fav-card">
+                <div class="fav-icon-box">✈️</div>
+                <h3>여행가기</h3>
+                <p>낯선 공간의 공기를 마주하며 시야를 넓히고 내 삶에 크리에이티브한 원동력을 공급해주는 탐험.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="dream" class="container reveal">
+        <div class="section-header">
+            <span class="section-tag">Horizon</span>
+            <h2 class="section-title">My Vision</h2>
+        </div>
+        
+        <div class="dream-container">
+            <div class="dream-info">
+                <h3>가장 선명하게 다가올<br>내일의 이정표</h3>
+                <p>원하는 목표에 도달하여 깊이 있는 지식과 진정한 가치들을 탐구하기 위한 '대학 진학'을 최우선의 마일스톤으로 세웠습니다. 주도적으로 하고 싶은 일들을 성취해가며, 지나간 날에 단 한 점의 후회도 남기지 않는 단단하고 가득 찬 삶을 만들어 나갑니다.</p>
+            </div>
+            
+            <div class="dream-timeline">
+                <div class="timeline-card">
+                    <div class="timeline-num">1</div>
+                    <div class="timeline-text">
+                        <h4>대학 진학 완수하기</h4>
+                        <p>단단한 몰입을 통해 목표하는 대학에 진학하여 새로운 세계관 확장하기</p>
+                    </div>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-num">2</div>
+                    <div class="timeline-text">
+                        <h4>자유를 즐기며 술 한잔 마셔보기 🥂</h4>
+                        <p>합법적인 성인이 되는 기점을 짜릿하게 만끽하며, 친구들과 해방감을 담은 술 한잔 나누기</p>
+                    </div>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-num">3</div>
+                    <div class="timeline-text">
+                        <h4>카 드라이브 떠나기 🚗</h4>
+                        <p>당당하게 운전면허를 취득한 후, 낭만적인 음악과 함께 한적한 해안 도로를 달리기</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section reveal">
+        <div class="container">
+            <div class="quote-card">
+                <span class="quote-mark">“</span>
+                <p class="quote-text">언제나 유연하고 밝게 세상을 탐색하되,<br>중심을 잃지 않고 본질을 깊이 꿰뚫어 보는 단단한 사람이 될 것.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-text">Made with <span>AI & My Imagination</span> © 2026</p>
+    </footer>
+
+    <script>
+        // [JS-1] 실시간 타이핑 애니메이션 효과
+        const typingElement = document.querySelector('.typing-text');
+        const phrase = "한 문장으로 설명할 수 없는 깊이 있는 존재감";
+        let characterIndex = 0;
+
+        function startTypingEffect() {
+            if (characterIndex < phrase.length) {
+                typingElement.textContent += phrase.charAt(characterIndex);
+                characterIndex++;
+                setTimeout(startTypingEffect, 95);
+            }
+        }
+
+        // 문서 로드가 완료되면 타이핑 시작
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(startTypingEffect, 600);
+        });
+
+        // [JS-2] 스크롤 등장 효과 및 스킬 프로그레스 바 연동 (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const progressBarElements = document.querySelectorAll('.skill-progress');
+
+        const observerOptions = {
+            root: null,
+            threshold: 0.12,
+            rootMargin: "0px"
+        };
+
+        const pageIntersectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // 등장 애니메이션 활성화 클래스 추가
+                    entry.target.classList.add('active');
+                    
+                    // 스킬 섹션 도달 시 프로그레스 바 게이지 상승 연동
+                    if (entry.target.id === 'skills') {
+                        progressBarElements.forEach(progressBar => {
+                            const targetValue = progressBar.getAttribute('data-value');
+                            progressBar.style.width = targetValue;
+                        });
+                    }
+                    // 한 번 활성화된 요소는 관찰 해제하여 메모리 최적화
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(element => {
+            pageIntersectionObserver.observe(element);
+        });
+
+        // [JS-3] 상단 스크롤 위치 감지 및 네비게이션 액티브 바 연동
+        const dynamicSections = document.querySelectorAll('section[id]');
+        const navigationLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let currentActiveSectionId = '';
+            const scrollPositionY = window.pageYOffset;
+
+            dynamicSections.forEach(section => {
+                const sectionTopOffset = section.offsetTop - 140;
+                const sectionHeight = section.clientHeight;
+                if (scrollPositionY >= sectionTopOffset && scrollPositionY < sectionTopOffset + sectionHeight) {
+                    currentActiveSectionId = section.getAttribute('id');
+                }
+            });
+
+            navigationLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentActiveSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
